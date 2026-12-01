@@ -273,7 +273,7 @@ if (tabs.length) {
     movePill(tab);
   }));
   // un link de forma /preturi#botez deschide direct tab-ul Botez
-  const fromHash = document.querySelector(`.tab[aria-controls="${location.hash.slice(1)}"]`);
+  const fromHash = document.querySelector(`.tab[aria-controls="${CSS.escape(location.hash.slice(1))}"]`);
   if (fromHash) fromHash.click();
   tabs.forEach((tab) => tab.addEventListener('click', () => history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'))));
   movePill(document.querySelector('.tab[aria-selected="true"]'));
